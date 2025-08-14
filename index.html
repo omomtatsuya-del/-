@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>OM TATSUYA - GAGAK HITAM UTARA</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent: #e50914;
+  --accent-dark: #b00710;
+  --card-bg: #fff;
+  --muted: #666;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f5f6f8;
+  color:#222;
+  min-height:100vh;
+  padding-bottom:78px;
+}
+.header{
+  background: linear-gradient(135deg,#d90429,#e50914);
+  padding:18px 16px;
+  text-align:center;
+  color:#fff;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+.header-title{font-size:20px;font-weight:600;letter-spacing:0.6px}
+.subtitle{
+  background: linear-gradient(135deg,#d90429,#e50914);
+  color:#fff;
+  text-align:center;
+  padding:6px 12px;
+  font-size:13px;
+  font-weight:500;
+}
+.content{padding:16px}
+.card{
+  background:var(--card-bg);
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  padding:12px;
+  max-width:420px;
+  margin:12px auto;
+}
+.product-row{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+.product-img{
+  width:110px;
+  height:110px;
+  object-fit:cover;
+  border-radius:8px;
+  flex-shrink:0;
+  border:1px solid rgba(0,0,0,0.04);
+}
+.product-info{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width:160px;
+}
+.product-title {
+  font-size: 14px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #0052d4, #4364f7, #6fb1fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.price-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;
+  margin-top:2px;
+}
+.btn-price{
+  padding:6px 8px;
+  border:0;
+  border-radius:8px;
+  font-weight:700;
+  font-size:12px;
+  cursor:pointer;
+  background:var(--accent);
+  color:#fff;
+  transition:transform .12s ease, background .12s ease;
+}
+.btn-price:active{transform:scale(.98)}
+.btn-price:hover{background:var(--accent-dark)}
+.product-points{
+  font-size:12.5px;
+  color:#0052d4;
+  line-height:1.35;
+}
+.footer{
+  position:fixed;
+  left:0; right:0; bottom:0;
+  height:68px;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  background:rgba(255,255,255,0.96);
+  border-top:1px solid rgba(0,0,0,0.06);
+  backdrop-filter:blur(6px);
+  box-shadow:0 -6px 18px rgba(0,0,0,0.05);
+  z-index:30;
+}
+.footer-btn{
+  text-decoration:none;
+  color:#333;
+  font-size:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  cursor:pointer;
+  background:transparent;
+  border:0;
+  padding:6px;
+  transition:color 0.2s ease;
+}
+.footer-btn img{width:26px;height:26px;display:block;opacity:0.95}
+.footer-btn:active{transform:scale(.97)}
+.footer-btn span{font-size:11px;color:#333}
+.footer-btn.active span,
+.footer-btn.active img { filter: drop-shadow(0 0 4px var(--accent)); }
+
+/* INFORMASI: gambar besar responsif */
+.info-banner{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.info-img{
+  width:100%;
+  max-width:500px;
+  height:auto;
+  border-radius:10px;
+  display:block;
+  margin:0 auto;
+  border:1px solid rgba(0,0,0,0.06);
+}
+.info-text{font-size:13px;color:#555;line-height:1.45}
+
+@media(min-width:700px){
+  .card{max-width:560px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">OM TATSUYA</div>
+</div>
+<div class="subtitle">GAGAK HITAM UTARA</div>
+
+<main class="content" id="page-content">
+  <div class="card">
+    <p style="font-size:14px">Selamat datang di <b>Beranda</b>. Pilih menu <b>Belanja</b> untuk melihat produk kami.</p>
+  </div>
+</main>
+
+<div class="footer" role="navigation" aria-label="Footer menu">
+  <button class="footer-btn active" data-page="home" aria-label="Beranda" onclick="handleFooter(event)">
+    <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Icon Beranda">
+    <span>Beranda</span>
+  </button>
+  <button class="footer-btn" data-page="shop" aria-label="Belanja" onclick="handleFooter(event)">
+    <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Icon Belanja">
+    <span>Belanja</span>
+  </button>
+  <button class="footer-btn" data-page="info" aria-label="Informasi" onclick="handleFooter(event)">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828774.png" alt="Icon Informasi">
+    <span>Informasi</span>
+  </button>
+  <button class="footer-btn" data-page="contact" aria-label="Kontak" onclick="handleFooter(event)">
+    <img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Icon Kontak">
+    <span>Kontak</span>
+  </button>
+</div>
+
+<script>
+const adminWA = '6285760492384';
+
+function playVibrate(){ try{ if(navigator.vibrate) navigator.vibrate(70); }catch(e){} }
+
+function handleBuyWhatsApp(item){
+  playVibrate();
+  const url = `https://wa.me/${adminWA}?text=${encodeURIComponent('Halo admin, saya ingin membeli: ' + item)}`;
+  window.open(url,'_blank');
+}
+
+function loadPage(page){
+  const content = document.getElementById('page-content');
+
+  if(page==='home'){
+    content.innerHTML = `
+      <div class="card">
+        <p style="font-size:14px">Selamat datang di <b>Beranda</b>. Pilih menu <b>Belanja</b> untuk melihat produk kami.</p>
+      </div>
+    `;
+  }
+  else if(page==='shop'){
+    content.innerHTML = getProductHTML();
+  }
+  else if(page==='info'){
+    content.innerHTML = getInfoHTML();
+  }
+  else if(page==='contact'){
+    content.innerHTML = getContactHTML();
+  }
+  else{
+    content.innerHTML = '<div class="card"><p>Halaman tidak ditemukan.</p></div>';
+  }
+}
+
+function getProductCard({img, alt, title, points, buttons}){
+  const btns = buttons.map(b => 
+    `<button class="btn-price" onclick="handleBuyWhatsApp('${b.wa}')">${b.label}</button>`
+  ).join('');
+  return `
+    <div class="card">
+      <div class="product-row">
+        <img src="${img}" alt="${alt}" class="product-img">
+        <div class="product-info">
+          <div class="product-title">${title}</div>
+          ${points ? `<div class="product-points">${points}</div>` : ''}
+          <div class="price-grid">${btns}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* === DAFTAR PRODUK AMAN ===
+   Catatan: Item berbahaya/ilegal (bug WA, sadap HP, nokos lintas negara untuk penyalahgunaan, dsb.) tidak ditampilkan. */
+function getProductHTML(){
+  const products = [
+
+    // BOT WHATSAPP TELEGRAM AI
+    {
+      img:'https://files.catbox.moe/d769m1.jpg',
+      alt:'BOT WhatsApp Telegram AI',
+      title:'BOT WHATSAPP TELEGRAM AI',
+      points:'BISA UNTUK JAGA GRUP TELEGRAM DAN FITUR AI',
+      buttons:[
+        {label:'5HARI Rp5', wa:'5HARI = Rp5'},
+        {label:'1 MINGGU Rp10', wa:'1 MINGGU = Rp10'},
+      ]
+    },
+
+    // SUNTIK FOLLOWERS / LIKE
+    {
+      img:'https://files.catbox.moe/fa6jz8.jpg',
+      alt:'Suntik Followers & Like',
+      title:'SUNTIK FOLLOWERS',
+      points:'BISA TAMBAH FOLLOWERS & LIKE, LANGSUNG TANYA ADMIN UNTUK HARGA',
+      buttons:[
+        {label:'SUNTIK SALURAN WHATSAPP', wa:'SUNTIK SALURAN WHATSAPP'},
+        {label:'SUNTIK TIKTOK FOLLOWERS', wa:'SUNTIK TIKTOK FOLLOWERS'},
+        {label:'SUNTIK INSTAGRAM FOLLOWERS', wa:'SUNTIK INSTAGRAM FOLLOWERS'},
+        {label:'SUNTIK LIKE TIKTOK', wa:'SUNTIK LIKE TIKTOK'},
+        {label:'SUNTIK LIKE INSTAGRAM', wa:'SUNTIK LIKE INSTAGRAM'},
+      ]
+    },
+
+    // PANEL BY REYY STORE
+    {
+      img:'https://files.catbox.moe/etweba.jpg',
+      alt:'Panel by REYY STORE',
+      title:'PANEL BY 𝙍𝙀𝙔𝙔  𝙎𝙏𝙊𝙍𝙀',
+      points:'BISA AKSES SCRIPT LEWAT PANEL, BISA MENJALANKAN BOT WHATSAPP TELEGRAM',
+      buttons:[
+        {label:'3GB Rp1K', wa:'3GB = 1K'},
+        {label:'4GB Rp1.5K', wa:'4GB = 1.5K'},
+        {label:'5GB Rp2K', wa:'5GB = 2K'},
+        {label:'6GB Rp2.5K', wa:'6GB = 2.5K'},
+        {label:'7GB Rp3K', wa:'7GB = 3K'},
+        {label:'8GB Rp3.5K', wa:'8GB = 3.5K'},
+        {label:'9GB Rp4K', wa:'9GB = 4K'},
+        {label:'10GB Rp4.5K', wa:'10GB = 4.5K'},
+        {label:'Unlimited Rp5K', wa:'Unlimited = 5K'},
+      ]
+    },
+
+    // RESELLER/ADMIN/PT/OWNER PANEL
+    {
+      img:'https://files.catbox.moe/uuzw09.jpg',
+      alt:'Reseller/Admin/PT/Owner Panel',
+      title:'RESELLER PANEL / ADMIN PANEL / PT PANEL / OWNER PANEL',
+      points:`╭─⧼⧼KEUNTUNGAN PANEL PRIV⧽⧽─≽<br>
+│ ◈ SPEK RAM R16 C4<br>
+│ ◈ Anti Delay & Stabil<br>
+│ ◈ Anti del<br>
+│ ◈ Anti intip / colong<br>
+│ ◈ Garansi 15 Hari<br>
+╰──────────────`,
+      buttons:[
+        {label:'RESELLER PANEL 10K', wa:'RESELLER PANEL = 10K'},
+        {label:'ADMIN PANEL 15K', wa:'ADMIN PANEL = 15K'},
+        {label:'PT PANEL 20K', wa:'PT PANEL = 20K'},
+        {label:'OWNER PANEL 25K', wa:'OWNER PANEL = 25K'},
+      ]
+    },
+
+    // OPEN ADMIN CH WHATSAPP
+    {
+      img:'https://files.catbox.moe/y58oqi.jpg',
+      alt:'Open Admin Channel WhatsApp',
+      title:'OPEN ADMIN CH WHATSAPP',
+      points:'BISA SHARE JUALAN DAN SELAINNYA',
+      buttons:[
+        {label:'100P ADMIN CH 3K', wa:'100P ADMIN CH = 3K'},
+        {label:'500P ADMIN CH 8K', wa:'500P ADMIN CH = 8K'},
+        {label:'1K ADMIN CH 15K', wa:'1K ADMIN CH = 15K'},
+      ]
+    },
+
+    // OPEN MURBAN / JASABAN
+    {
+      img:'https://files.catbox.moe/41m0za.jpg',
+      alt:'Open MURBAN / JASABAN',
+      title:'♜OPEN MURBAN / JASABAN♜',
+      points:'Bacaan produk ® ʙɪ',
+      buttons:[
+        {label:'1X SHARE [3K]', wa:'1X SHARE = 3K'},
+        {label:'5X SHARE [5K]', wa:'5X SHARE = 5K'},
+        {label:'10X SHARE [10K]', wa:'10X SHARE = 10K'},
+      ]
+    },
+
+    // OPEN JASHER BARANG
+    {
+      img:'https://files.catbox.moe/wirtmf.jpg',
+      alt:'Open JASHER BARANG',
+      title:'OPEN JASHER BARANG',
+      points:'BARANG LISTK BARANG PRODUK DI SHARE KE SALURAN WHATSAPP TELEGRAM<br>NO GIMICK‼️ DI SHARE KE RATUSAN CH TELEGRAM',
+      buttons:[
+        {label:'1X SHARE [3K]', wa:'1X SHARE = 3K'},
+        {label:'5X SHARE [5K]', wa:'5X SHARE = 5K'},
+        {label:'10X SHARE [10K]', wa:'10X SHARE = 10K'},
+        {label:'OWNER PUBLIC SHER [10K]', wa:'OWNER PUBLIC SHER = 10K'},
+        {label:'OWNER PRIVAT SHER [15K]', wa:'OWNER PRIVAT SHER = 15K'},
+      ]
+    },
+
+    // TOP UP FREE FIRE
+    {
+      img:'https://files.catbox.moe/7w1qvq.jpg',
+      alt:'Top Up Game Free Fire',
+      title:'JUAL TOP UP GAME FREE FIRE',
+      points:'UNTUK ISI DIAMON PADA GAME',
+      buttons:[
+        {label:'70 DIAMON 11K', wa:'FREE FIRE 70 DIAMON = 11K'},
+        {label:'100 DIAMON 16K', wa:'FREE FIRE 100 DIAMON = 16K'},
+        {label:'140 DIAMON 21K', wa:'FREE FIRE 140 DIAMON = 21K'},
+        {label:'350 DIAMON 50K', wa:'FREE FIRE 350 DIAMON = 50K'},
+        {label:'510 DIAMON 76K', wa:'FREE FIRE 510 DIAMON = 76K'},
+      ]
+    },
+
+    // JASAH BUAT WEBSITE
+    {
+      img:'https://files.catbox.moe/sk3rwe.jpg',
+      alt:'Jasa Buat Website Simpel Premium',
+      title:'JASH BUAT WEBSITE SIMPEL PREMIUM',
+      points:'Kumpulan halaman web yang saling terhubung dan dapat diakses melalui internet untuk berbagai keperluan: bisnis, pendidikan, hiburan, hingga penyebaran informasi.',
+      buttons:[
+        {label:'SIMPLE 10K', wa:'BUAT WEBSITE SIMPEL = 10K'},
+        {label:'PREMIUM 15K', wa:'BUAT WEBSITE PREMIUM = 15K'},
+      ]
+    },
+
+    // === PRODUK BARU: JASH BUAT LOGO JB GB CH ===
+    {
+      img:'https://files.catbox.moe/5cb7co.jpg',
+      alt:'Jasa Buat Logo JB GB CH',
+      title:'JASH BUAT LOGO JB GB CH',
+      points:'Simbol, lambang, atau gambar untuk mengidentifikasi dan membedakan suatu entitas (perusahaan, organisasi, atau produk).',
+      buttons:[
+        {label:'2 LOGO 5K', wa:'2 LOGO = Rp5K'},
+        {label:'OWNER LOGO 10K', wa:'OWNER LOGO = Rp10K'},
+      ]
+    },
+
+  ];
+
+  return products.map(getProductCard).join('');
+}
+
+function getInfoHTML(){
+  return `
+    <div class="card">
+      <div class="info-banner">
+        <img src="https://files.catbox.moe/2v51zc.jpg" alt="Informasi Promo" class="info-img">
+        <div class="info-text">
+          <div class="product-title" style="margin-bottom:6px;">INFORMASI</div>
+          <div class="product-points" style="margin-bottom:8px;">
+            𝘿𝙖𝙥𝙖𝙩𝙠𝙖𝙣 𝙙𝙞𝙨𝙠𝙤𝙣 50% 𝙪𝙣𝙩𝙪𝙠 𝙥𝙚𝙢𝙗𝙚𝙡𝙞𝙖𝙣 𝙥𝙚𝙧𝙩𝙖𝙢𝙖! 𝙅𝙖𝙣𝙜𝙖𝙣 𝙡𝙚𝙬𝙖𝙩𝙠𝙖𝙣 𝙠𝙚𝙨𝙚𝙢𝙥𝙖𝙩𝙖𝙣 𝙞𝙣𝙞 𝙪𝙣𝙩𝙪𝙠 𝙢𝙚𝙢𝙞𝙡𝙞𝙠𝙞 𝙥𝙧𝙤𝙙𝙪𝙠 𝙗𝙚𝙧𝙠𝙪𝙖𝙡𝙞𝙩𝙖𝙨 𝙙𝙚𝙣𝙜𝙖𝙣 𝙝𝙖𝙧𝙜𝙖 𝙩𝙚𝙧𝙟𝙖𝙣𝙜𝙠𝙖𝙪.
+          </div>
+          <div class="product-points" style="color:#333">
+            YANG SAYA HORMATI 𝙂𝘼𝙂𝘼𝙆 𝘿𝙚𝙫𝙚𝙡𝙤𝙥𝙚𝙧 𝙒𝙚𝙗𝙨𝙞𝙩𝙚<br>
+            𝙊𝙈 𝙏𝘼𝙏𝙎𝙐𝙔𝘼<br>
+            𝙈𝙐𝙃𝘼𝙈𝙈𝘼𝘿 𝙍𝙀𝙔𝙃𝘼𝙉
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function getContactHTML(){
+  return `
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:8px;text-align:center;">Hubungi Penjual</h3>
+      <img src="https://files.catbox.moe/02p4ue.jpg" alt="Foto Kontak Admin" 
+        style="width:100%;border-radius:12px;box-shadow:0 0 12px rgba(0, 162, 255, 0.8);margin-bottom:12px;transition:all 0.3s ease;">
+      <p style="font-size:13px;color:#555;line-height:1.4;text-align:center;">
+        Tambahkan kontak WhatsApp untuk melapor jika ada kendala atau ingin bertanya soal produk.
+      </p>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+        <button style="width:100%;background:#000;color:#fff;padding:8px 10px;border:none;border-radius:6px;cursor:pointer;text-align:center;
+        box-shadow:0 0 10px rgba(0, 162, 255, 0.7);transition:all 0.3s ease;"
+        onmouseover="this.style.boxShadow='0 0 18px rgba(0, 162, 255, 1)';" 
+        onmouseout="this.style.boxShadow='0 0 10px rgba(0, 162, 255, 0.7)';"
+        onclick="window.open('https://wa.me/6285760492384?text='+encodeURIComponent('Halo admin GAGAK Developer Website, saya mau tanya produk'), '_blank');playVibrate();">
+          <div style="font-weight:bold;font-size:14px;">NO ADMIN 1</div>
+          <div style="font-size:12px;color:#ccc;">𝙂𝘼𝙂𝘼𝙆 𝘿𝙚𝙫𝙚𝙡𝙤𝙥𝙚𝙧 𝙒𝙚𝙗𝙨𝙞𝙩𝙚</div>
+        </button>
+
+        <button style="width:100%;background:#000;color:#fff;padding:8px 10px;border:none;border-radius:6px;cursor:pointer;text-align:center;
+        box-shadow:0 0 10px rgba(0, 162, 255, 0.7);transition:all 0.3s ease;"
+        onmouseover="this.style.boxShadow='0 0 18px rgba(0, 162, 255, 1)';" 
+        onmouseout="this.style.boxShadow='0 0 10px rgba(0, 162, 255, 0.7)';"
+        onclick="window.open('https://wa.me/18738911302?text='+encodeURIComponent('Halo admin OM TATSUYA, saya mau tanya produk'), '_blank');playVibrate();">
+          <div style="font-weight:bold;font-size:14px;">NO ADMIN 2</div>
+          <div style="font-size:12px;color:#ccc;">𝙊𝙈 𝙏𝘼𝙏𝙎𝙐𝙔𝘼</div>
+        </button>
+
+        <button style="width:100%;background:#000;color:#fff;padding:8px 10px;border:none;border-radius:6px;cursor:pointer;text-align:center;
+        box-shadow:0 0 10px rgba(0, 162, 255, 0.7);transition:all 0.3s ease;"
+        onmouseover="this.style.boxShadow='0 0 18px rgba(0, 162, 255, 1)';" 
+        onmouseout="this.style.boxShadow='0 0 10px rgba(0, 162, 255, 0.7)';"
+        onclick="window.open('https://wa.me/6282180464102?text='+encodeURIComponent('Halo admin MUHAMMAD REYHAN, saya mau tanya produk'), '_blank');playVibrate();">
+          <div style="font-weight:bold;font-size:14px;">NO ADMIN 3</div>
+          <div style="font-size:12px;color:#ccc;">𝙈𝙐𝙃𝘼𝙈𝙈𝘼𝘿 𝙍𝙀𝙔𝙃𝘼𝙉</div>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function handleFooter(e){
+  playVibrate();
+  document.querySelectorAll('.footer-btn').forEach(btn => btn.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  const page = e.currentTarget.dataset.page;
+  loadPage(page);
+}
+</script>
+</body>
+</html>
